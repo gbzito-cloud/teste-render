@@ -48,9 +48,6 @@ app.use(csrfMiddleware)
 app.use(checkCsrfError)
 app.use(routes)
 
-app.on('Pronto', () => {
-  app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
-    console.log('Acessar http://localhost:3000')
-    console.log('Servidor executando na porta 3000')
-  })
+app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
+  console.log(`Servidor executando na porta ${process.env.PORT || 3000}`)
 })
