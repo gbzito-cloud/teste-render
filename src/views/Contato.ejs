@@ -1,0 +1,50 @@
+<%- include('includes/head') %>
+  <%- include('includes/Nav') %>
+    <!--Só conseguimos usar esse class assim por conta que estamos usando um framework(Bootstrap)-->
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2"></div>
+
+        <div class="col-lg-8 my-3">
+          <h1 class="text-center">Contato</h1>
+          <p class="text-center lead">Crie ou edit seu contato abaixo</p>
+
+          <%- include('includes/Mensagens') %>
+          <% if (contato._id) { %>
+            <form action="/contato/edit/<%= contato._id %>" method="POST">
+          <% } else { %>
+            <form action="/contato/register" method="POST">
+            <% } %>
+              <input type="hidden" name="_csrf" value=<%=csrfToken %> >
+              <div class="form-group my-4">
+
+                <label>Nome</label>
+                <input value="<%=contato.nome %>" type="text" class="form-control" name="nome">
+              </div>
+
+              <div class="form-group my-4">
+                <label>Sobrenome</label>
+                <input value="<%=contato.sobrenome %>" type="text" class="form-control" name="sobrenome">
+              </div>
+
+              <div class="form-group my-4">
+                <label>Email</label>
+                <input value="<%=contato.email %>" type="email" class="form-control" name="email">
+              </div>
+
+              <div class="form-group my-4">
+                <label>Número</label>
+                <input value="<%=contato.telefone %>" type="tel" class="form-control" name="telefone">
+              </div>
+
+              <div class="form-group">
+              <button type="submit" class="btn btn-primary">Salvar</button>
+            </form>
+
+        </div>
+
+        <div class="col-lg-2"></div>
+      </div>
+    </div>
+
+    <%- include('includes/Footer') %>
