@@ -3,17 +3,13 @@ require('dotenv').config()
 const express = require('express')
 const app = express();
 const mongoose = require('mongoose');
-mongoose.connect(process.env.CONNECTIONSTRING,{
-  userNewUrlParser:true,
-  useUnifiedTopology:true,
-  useFindAndModify: false
-})
-
-  .then(() => {
-    console.log('Conexão com a base de dados com sucesso!')
-    app.emit('Pronto')
-  })
-  .catch(e => console.log(e))
+mongoose.connect(process.env.CONNECTIONSTRING)
+    .then(() => {
+        console.log('Conectado ao MongoDB!');
+    })
+    .catch(e => {
+        console.log('Erro ao conectar ao MongoDB:', e);
+    });
 
 const session = require('express-session');
 const MongoStore =  require('connect-mongo')(session);
@@ -27,10 +23,10 @@ const { meuMiddleware,checkCsrfError, csrfMiddleware} = require('./src/middlewar
 app.use(helmet())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
-app.use(express.static(path.resolve(__dirname, 'public')))
+app.use(express.static(path.resolve(__dirname, 'Public')))
 
 const sessionOptions = session({
-  secret:'OPa',
+  secret: process.env.SESSION_SECRET,
   store: new MongoStore({ mongooseConnection:mongoose.connection }),
   resave:false,
   saveUninitialized:false,
@@ -53,7 +49,7 @@ app.use(checkCsrfError)
 app.use(routes)
 
 app.on('Pronto', () => {
-  app.listen(3000, () => {
+  app.listen(process.env.PORT || 3000, '0.0.0.0', () => {
     console.log('Acessar http://localhost:3000')
     console.log('Servidor executando na porta 3000')
   })
